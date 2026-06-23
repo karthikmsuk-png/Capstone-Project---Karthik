@@ -165,5 +165,39 @@
     "question": "List me the tasks mentioned in the capstone project",
     "matched": true,
     "source_count": 5
+  },
+  {
+    "timestamp": "2026-06-23T17:54:01.297547+00:00",
+    "event_type": "document_upload",
+    "filename": "Jaden cover letter.txt",
+    "document_id": "4af94482dafcc68f",
+    "characters_extracted": 976,
+    "chunks_indexed": 1,
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-06-23T19:02:25.020955+00:00",
+    "event_type": "question_asked",
+    "question": "What documents are available?",
+    "matched": true,
+    "source_count": 5
+  },
+  {
+    "timestamp": "2026-06-23T19:02:25.246251+00:00",
+    "event_type": "document_upload",
+    "filename": "test_monitoring_upload.txt",
+    "document_id": "b94d27b9934d3e08",
+    "characters_extracted": 11,
+    "chunks_indexed": 1,
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-06-23T19:05:55.416985+00:00",
+    "event_type": "document_upload",
+    "filename": "requirements.txt",
+    "document_id": "572dc0b678b52ee8",
+    "characters_extracted": 491,
+    "chunks_indexed": 1,
+    "status": "success"
   }
 ]

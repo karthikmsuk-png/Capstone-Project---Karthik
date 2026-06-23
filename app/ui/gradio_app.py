@@ -2,15 +2,19 @@
 
 from __future__ import annotations
 
+import os
 import requests
 import gradio as gr
 
 from app.core.config import get_settings
 
 settings = get_settings()
-API_BASE = f"http://{settings.api_host}:{settings.api_port}"
-if settings.api_host == "0.0.0.0":
-    API_BASE = f"http://127.0.0.1:{settings.api_port}"
+
+
+def get_api_base() -> str:
+    """Build API base URL from current settings."""
+    api_host = "127.0.0.1" if settings.api_host == "0.0.0.0" else settings.api_host
+    return f"http://{api_host}:{settings.api_port}"
 
 
 def upload_document(file) -> str:
@@ -18,9 +22,12 @@ def upload_document(file) -> str:
     if file is None:
         return "Please select a file to upload."
 
-    with open(file.name, "rb") as handle:
-        files = {"file": (file.name.split("\\")[-1], handle)}
-        response = requests.post(f"{API_BASE}/Upload-Document", files=files, timeout=120)
+    try:
+        with open(file.name, "rb") as handle:
+            files = {"file": (file.name.split("\\")[-1], handle)}
+            response = requests.post(f"{get_api_base()}/Upload-Document", files=files, timeout=120)
+    except requests.RequestException as exc:
+        return f"Upload failed: API unavailable ({exc})."
 
     if response.status_code != 200:
         return f"Upload failed: {response.text}"
@@ -40,11 +47,20 @@ def ask_question(question: str) -> tuple[str, str]:
     if not question.strip():
         return "Please enter a question.", ""
 
-    response = requests.post(
-        f"{API_BASE}/ask-quesitons",
-        json={"question": question},
-        timeout=120,
-    )
+    try:
+        response = requests.post(
+            f"{get_api_base()}/ask-questions",
+            json={"question": question},
+            timeout=120,
+        )
+        if response.status_code == 404:
+            response = requests.post(
+                f"{get_api_base()}/ask-quesitons",
+                json={"question": question},
+                timeout=120,
+            )
+    except requests.RequestException as exc:
+        return f"Request failed: API unavailable ({exc}).", ""
 
     if response.status_code != 200:
         return f"Request failed: {response.text}", ""
@@ -62,7 +78,10 @@ def ask_question(question: str) -> tuple[str, str]:
 
 def get_monitoring_chart() -> dict:
     """Fetch monitoring summary for dashboard display."""
-    response = requests.get(f"{API_BASE}/monitoring/summary", timeout=30)
+    try:
+        response = requests.get(f"{get_api_base()}/monitoring/summary", timeout=30)
+    except requests.RequestException:
+        return {"Uploads": 0, "Questions": 0, "Matches": 0, "No Matches": 0}
     if response.status_code != 200:
         return {"Uploads": 0, "Questions": 0, "Matches": 0, "No Matches": 0}
 
@@ -96,7 +115,7 @@ def build_ui() -> gr.Blocks:
 
             def fetch_uploads():
                 try:
-                    resp = requests.get(f"{API_BASE}/uploads", timeout=10)
+                    resp = requests.get(f"{get_api_base()}/uploads", timeout=10)
                     if resp.status_code == 200:
                         return resp.json().get("uploads", [])
                 except Exception:
@@ -111,7 +130,14 @@ def build_ui() -> gr.Blocks:
             def delete_upload(filename: str):
                 if not filename:
                     return "No file selected.", gr.update(choices=[], value=None)
-                resp = requests.post(f"{API_BASE}/Delete-Document", json={"filename": filename}, timeout=30)
+                try:
+                    resp = requests.post(
+                        f"{get_api_base()}/Delete-Document",
+                        json={"filename": filename},
+                        timeout=30,
+                    )
+                except requests.RequestException as exc:
+                    return f"Delete failed: API unavailable ({exc}).", gr.update(choices=fetch_uploads(), value=None)
                 if resp.status_code != 200:
                     return f"Delete failed: {resp.text}", gr.update(choices=fetch_uploads(), value=None)
                 # on success refresh uploads list
@@ -131,7 +157,7 @@ def build_ui() -> gr.Blocks:
             ask_button = gr.Button("Ask Question", variant="primary")
             answer_output = gr.Markdown(label="Answer")
             agent_output = gr.Markdown(label="Agent Workflow Details")
-            chat_display = gr.Chatbot(label="Conversation")
+            chat_display = gr.Chatbot(label="Conversation", type="messages")
             clear_history = gr.Button("Clear History")
 
             def ui_ask(question: str, chat: list[dict] | None):
@@ -147,11 +173,7 @@ def build_ui() -> gr.Blocks:
 
         with gr.Tab("Monitoring Dashboard"):
             refresh_button = gr.Button("Refresh Metrics")
-            metrics_chart = gr.BarPlot(
-                x="Metric",
-                y="Count",
-                title="Application Monitoring Metrics",
-            )
+            metrics_chart = gr.JSON(label="Application Monitoring Metrics")
             metrics_status = gr.Markdown(
                 "### Monitoring Summary\nRefresh metrics after uploading or asking a question."
             )
@@ -165,10 +187,7 @@ def build_ui() -> gr.Blocks:
                     f"- Matches: {chart_data.get('Matches', 0)}\n"
                     f"- No Matches: {chart_data.get('No Matches', 0)}\n"
                 )
-                return {
-                    "Metric": list(chart_data.keys()),
-                    "Count": list(chart_data.values()),
-                }, summary_text
+                return chart_data, summary_text
 
             refresh_button.click(refresh_metrics, outputs=[metrics_chart, metrics_status])
             demo.load(refresh_metrics, outputs=[metrics_chart, metrics_status])
@@ -183,6 +202,8 @@ def build_ui() -> gr.Blocks:
 
 def launch_ui() -> None:
     """Launch Gradio UI."""
+    # Keep UI fully local to avoid external asset/tunnel dependencies in restricted networks.
+    os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
     demo = build_ui()
     last_error = None
     for port in range(settings.gradio_port, settings.gradio_port + 6):
@@ -190,7 +211,9 @@ def launch_ui() -> None:
             demo.launch(
                 server_name="0.0.0.0",
                 server_port=port,
-                share=True,
+                share=False,
+                ssr_mode=False,
+                show_error=True,
             )
             return
         except OSError as exc:

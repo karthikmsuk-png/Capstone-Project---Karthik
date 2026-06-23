@@ -44,6 +44,7 @@ async def upload_document(file: UploadFile = File(...)) -> dict:
         raise HTTPException(status_code=500, detail="Failed to process document.") from exc
 
 
+@router.post("/ask-questions")
 @router.post("/ask-quesitons")
 async def ask_questions(payload: dict) -> dict:
     """Ask a natural language question against indexed documents."""
