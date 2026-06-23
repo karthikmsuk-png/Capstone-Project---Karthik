@@ -1,0 +1,31 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.20
+gradio==5.9.1
+requests==2.32.3
+
+# Configuration
+pydantic==2.10.3
+pydantic-settings==2.6.1
+python-dotenv==1.0.1
+
+# LangChain / LangGraph / LangSmith
+langchain==0.3.13
+langchain-core==0.3.28
+langchain-openai==0.2.14
+langgraph==0.2.60
+langsmith==0.2.7
+
+# Vector store & embeddings
+chromadb==0.5.23
+tiktoken==0.8.0
+
+# Document processing
+PyPDF2==3.0.1
+pandas==2.2.3
+openpyxl==3.1.5
+PyYAML==6.0.2
+
+# Utilities
+numpy<2

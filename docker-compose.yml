@@ -1,0 +1,12 @@
+services:
+  genai-doc-assistant:
+    build: .
+    container_name: genai-doc-assistant
+    ports:
+      - "8000:8000"
+      - "7860:7860"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

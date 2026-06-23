@@ -1,0 +1,169 @@
+[
+  {
+    "timestamp": "2026-06-20T17:37:09.509257+00:00",
+    "event_type": "document_upload",
+    "filename": "test_monitoring_upload.txt",
+    "document_id": "b94d27b9934d3e08",
+    "characters_extracted": 11,
+    "chunks_indexed": 1,
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-06-20T17:39:51.504572+00:00",
+    "event_type": "document_upload",
+    "filename": "3046_capstone_project_v1_aat_6ob6wzyk.pdf",
+    "document_id": "bcf17d441037241b",
+    "characters_extracted": 2655,
+    "chunks_indexed": 28,
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-06-20T17:40:50.681327+00:00",
+    "event_type": "question_asked",
+    "question": "explain the project description ",
+    "matched": true,
+    "source_count": 5
+  },
+  {
+    "timestamp": "2026-06-20T17:41:44.664561+00:00",
+    "event_type": "question_asked",
+    "question": "detail the project description ",
+    "matched": true,
+    "source_count": 5
+  },
+  {
+    "timestamp": "2026-06-20T17:43:01.901353+00:00",
+    "event_type": "document_upload",
+    "filename": "Jaden-Williams-Resume.pdf",
+    "document_id": "d638625e255bc9e2",
+    "characters_extracted": 6170,
+    "chunks_indexed": 41,
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-06-20T17:43:37.457726+00:00",
+    "event_type": "question_asked",
+    "question": "does jaden have javascript experience",
+    "matched": true,
+    "source_count": 3
+  },
+  {
+    "timestamp": "2026-06-20T20:27:17.896751+00:00",
+    "event_type": "document_upload",
+    "filename": "JobsAppliedDetails.xls",
+    "document_id": "b0fbc02dd16ea484",
+    "characters_extracted": 5515,
+    "chunks_indexed": 12,
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-06-20T20:27:59.726955+00:00",
+    "event_type": "question_asked",
+    "question": "How many contract employees are there",
+    "matched": true,
+    "source_count": 5
+  },
+  {
+    "timestamp": "2026-06-20T20:40:22.986746+00:00",
+    "event_type": "question_asked",
+    "question": "How many contract employees are there",
+    "matched": true,
+    "source_count": 5
+  },
+  {
+    "timestamp": "2026-06-20T20:42:10.727257+00:00",
+    "event_type": "document_upload",
+    "filename": "Jaden cover letter.txt",
+    "document_id": "4af94482dafcc68f",
+    "characters_extracted": 976,
+    "chunks_indexed": 1,
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-06-20T20:43:00.839871+00:00",
+    "event_type": "question_asked",
+    "question": "what is jaden's interest",
+    "matched": true,
+    "source_count": 1
+  },
+  {
+    "timestamp": "2026-06-20T20:43:30.978036+00:00",
+    "event_type": "document_upload",
+    "filename": "Capstone_Project_GenAI_Discussion.txt",
+    "document_id": "6661c63896b5fb04",
+    "characters_extracted": 4275,
+    "chunks_indexed": 20,
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-06-20T20:44:55.531256+00:00",
+    "event_type": "question_asked",
+    "question": "details about set up project",
+    "matched": true,
+    "source_count": 5
+  },
+  {
+    "timestamp": "2026-06-20T20:46:01.161767+00:00",
+    "event_type": "question_asked",
+    "question": "details about salary",
+    "matched": true,
+    "source_count": 1
+  },
+  {
+    "timestamp": "2026-06-21T16:17:18.895756+00:00",
+    "event_type": "document_upload",
+    "filename": "Capstone_Project_GenAI_Discussion.txt",
+    "document_id": "6661c63896b5fb04",
+    "characters_extracted": 4275,
+    "chunks_indexed": 20,
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-06-21T17:47:54.979225+00:00",
+    "event_type": "document_upload",
+    "filename": "Order Spreadsheet - Ealing-For25NovOrder.xlsx",
+    "document_id": "e0a92b1d4caa0233",
+    "characters_extracted": 4349,
+    "chunks_indexed": 12,
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-06-21T17:49:49.078575+00:00",
+    "event_type": "document_upload",
+    "filename": "3046_capstone_project_v1_aat_6ob6wzyk.pdf",
+    "document_id": "bcf17d441037241b",
+    "characters_extracted": 2655,
+    "chunks_indexed": 28,
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-06-21T17:50:47.184382+00:00",
+    "event_type": "document_upload",
+    "filename": "Jaden cover letter.txt",
+    "document_id": "4af94482dafcc68f",
+    "characters_extracted": 976,
+    "chunks_indexed": 1,
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-06-21T17:52:11.523249+00:00",
+    "event_type": "document_upload",
+    "filename": "Advanced_Search_Export_10_Aug_2024 (3).csv",
+    "document_id": "41b8be1864043d83",
+    "characters_extracted": 2098,
+    "chunks_indexed": 5,
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-06-21T17:57:44.351088+00:00",
+    "event_type": "document_delete",
+    "filename": "Jaden-Williams-Resume.pdf"
+  },
+  {
+    "timestamp": "2026-06-21T18:15:20.533055+00:00",
+    "event_type": "question_asked",
+    "question": "List me the tasks mentioned in the capstone project",
+    "matched": true,
+    "source_count": 5
+  }
+]
